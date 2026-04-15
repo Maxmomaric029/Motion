@@ -1,0 +1,397 @@
+/* --- Design Tokens --- */
+:root {
+    /* Colors Palette */
+    --cotton: #EDEBDD;
+    --cherry-red: #A855F7; /* Purple */
+    --maroon: #7E22CE; /* Darker Purple */
+    --noir-black: #1E1A25; /* Not so black */
+    
+    /* Gradients & Shadows for Premium look */
+    --panel-bg: linear-gradient(135deg, var(--noir-black) 0%, #292437 100%);
+    --card-bg: rgba(126, 34, 206, 0.2);
+    --card-bg-hover: rgba(126, 34, 206, 0.4);
+    --border-subtle: rgba(237, 235, 221, 0.05);
+    --border-accent: rgba(168, 85, 247, 0.5);
+    --glow-red: 0 0 15px rgba(168, 85, 247, 0.4);
+
+    /* Typography */
+    --font-heading: 'Fragment Mono', monospace;
+    --font-body: 'JetBrains Mono', monospace;
+}
+
+/* --- Global Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* Disable selection for an 'app' feel */
+    user-select: none; 
+}
+
+body {
+    background-color: #0d0b14; /* Darker than panel to make it stand out */
+    color: var(--cotton);
+    font-family: var(--font-body);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+}
+
+#bg-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* --- Panel Layout --- */
+.panel-container {
+    width: 850px;
+    height: 550px;
+    background: var(--panel-bg);
+    border-radius: 24px;
+    border: 1px solid var(--border-accent);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), inset 0 0 0 1px rgba(255,255,255,0.02);
+    display: flex;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Add a subtle top border highlight */
+.panel-container::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--cherry-red), transparent);
+    z-index: 10;
+}
+
+/* --- Sidebar --- */
+.sidebar {
+    width: 220px;
+    background: rgba(27, 23, 23, 0.6);
+    border-right: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    padding: 24px 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 24px 32px;
+    color: var(--cherry-red);
+}
+
+.brand h1 {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    color: var(--cotton);
+    letter-spacing: 0.5px;
+}
+
+.nav-menu {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0 16px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    color: #a09d94;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.nav-item:hover {
+    background: var(--card-bg);
+    color: var(--cotton);
+}
+
+.nav-item.active {
+    background: var(--maroon);
+    color: var(--cotton);
+    border-left: 3px solid var(--cherry-red);
+    box-shadow: var(--glow-red);
+}
+
+
+/* --- Main Content Area --- */
+.content-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 32px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Subtle background accent */
+.content-area::after {
+    content: '';
+    position: absolute;
+    bottom: -100px;
+    right: -100px;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.1) 0%, transparent 70%);
+    pointer-events: none;
+    border-radius: 50%;
+    z-index: -1;
+}
+
+.content-header {
+    margin-bottom: 24px;
+}
+
+.content-header h2 {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    color: var(--cotton);
+    margin-bottom: 4px;
+}
+
+.content-header p {
+    font-size: 0.85rem;
+    color: #a09d94;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 24px;
+    flex: 1;
+}
+
+/* --- Options Panel --- */
+.options-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.option-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+.option-card:hover {
+    background: var(--card-bg-hover);
+    border-color: var(--border-accent);
+}
+
+.option-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.option-info i {
+    color: var(--cherry-red);
+}
+
+.option-text h3 {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    margin-bottom: 4px;
+}
+
+.option-text p {
+    font-size: 0.75rem;
+    color: #a09d94;
+}
+
+/* Custom Select Dropdown */
+.custom-select-wrapper {
+    position: relative;
+    width: 120px;
+}
+
+.custom-select {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    background: var(--noir-black);
+    color: var(--cotton);
+    border: 1px solid var(--maroon);
+    padding: 8px 32px 8px 12px;
+    border-radius: 6px;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.custom-select:hover, .custom-select:focus {
+    border-color: var(--cherry-red);
+}
+
+.select-icon {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    color: var(--cotton);
+    pointer-events: none;
+}
+
+/* Custom Toggle Switch */
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: var(--noir-black);
+    border: 1px solid var(--maroon);
+    transition: .3s;
+    border-radius: 24px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 2px;
+    bottom: 2px;
+    background-color: #a09d94;
+    transition: .3s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: var(--cherry-red);
+    border-color: var(--cherry-red);
+}
+
+input:checked + .slider:before {
+    transform: translateX(20px);
+    background-color: var(--cotton);
+}
+
+/* --- Character Area --- */
+.character-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    height: 100%;
+}
+
+.preview-image-container {
+    position: relative;
+    width: 200px;
+    height: 280px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.character-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.5));
+}
+
+/* FOV Circle Overlay */
+.fov-circle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 0;
+    height: 0;
+    border: 1px dashed rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    pointer-events: none;
+    transition: width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+    opacity: 0;
+}
+
+.fov-circle.active {
+    width: 120px;
+    height: 120px;
+    opacity: 1;
+    animation: rotateDash 10s linear infinite;
+}
+
+@keyframes rotateDash {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Hit Marker Overlay */
+.hit-marker {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--cherry-red);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: top 0.3s ease, left 0.3s ease;
+    box-shadow: var(--glow-red);
+}
+
+.hit-marker::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 4px;
+    height: 4px;
+    background: var(--cotton);
+    border-radius: 50%;
+}
+
+/* Custom Hit Marker Positioning */
+.head-pos {
+    top: 15%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.neck-pos {
+    top: 25%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
